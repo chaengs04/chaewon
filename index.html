@@ -160,6 +160,56 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .pc.hide{display:none}
 .pf-note{font-size:13.5px;color:var(--muted);margin-top:22px}
 
+/* hair check */
+.hc{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hc::before{content:"Hair check";position:absolute;right:-24px;top:-34px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(96px,15vw,220px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.2);white-space:nowrap;pointer-events:none}
+.hc .wrap{position:relative}
+.hc .eyebrow{color:#fff}
+.hc .eyebrow .new{display:inline-block;background:#fff;color:var(--red);border-radius:999px;padding:3px 9px;margin-left:8px;letter-spacing:.08em;font-size:10.5px;vertical-align:1px}
+.hc .h2 em{color:var(--ink)}
+.hc .lead{color:rgba(255,255,255,.88)}
+.hc-g{display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:60px;align-items:start;margin-top:50px}
+.hc-stage{background:#fff;border-radius:28px;padding:10px;box-shadow:0 30px 60px rgba(70,0,6,.38)}
+.hc-view{position:relative;border-radius:19px;overflow:hidden;aspect-ratio:3/4;background:var(--soft);color:var(--ink)}
+.hc-view canvas{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hc-view.has canvas{display:block}
+.hc-view.has .hc-empty{display:none}
+.hc-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;border:2px dashed #d5d1cc;border-radius:19px}
+.hc-empty .ic{width:66px;height:66px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.hc-empty .ic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hc-empty b{font-size:21px;font-weight:800;letter-spacing:-.03em}
+.hc-empty p{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.65}
+.hc-empty .bs{display:flex;flex-direction:column;gap:8px;margin-top:22px;width:100%;max-width:250px}
+.hc-empty .btn{height:50px;width:100%}
+.hc-busy{position:absolute;inset:0;background:rgba(20,20,20,.62);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;font-size:15px;font-weight:700;line-height:1.6;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.hc-busy[hidden]{display:none}
+.hc-busy .sp{width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:hcsp .8s linear infinite}
+@keyframes hcsp{to{transform:rotate(360deg)}}
+.hc-tag{position:absolute;left:12px;top:12px;background:rgba(20,20,20,.78);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:6px 11px;border-radius:999px;display:none}
+.hc-view.has .hc-tag{display:block}
+.hc-tag.b{background:#fff;color:var(--ink)}
+.hc-lab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800;letter-spacing:.14em;margin-bottom:14px}
+.hc-lab output{font-size:15px;letter-spacing:0}
+.hc-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 8px;margin-bottom:34px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#fff;line-height:1.25;text-align:center}
+.sw i{display:block;width:52px;height:52px;border-radius:50%;border:3px solid rgba(255,255,255,.35);box-shadow:inset 0 -8px 14px rgba(0,0,0,.28),inset 0 6px 10px rgba(255,255,255,.22);transition:transform .2s,border-color .2s,box-shadow .2s}
+.sw:hover i{transform:scale(1.07)}
+.sw.on i{border-color:#fff;box-shadow:0 0 0 3px var(--ink),inset 0 -8px 14px rgba(0,0,0,.28),inset 0 6px 10px rgba(255,255,255,.22);transform:scale(1.07)}
+.hc input[type=range]{width:100%;accent-color:#fff;height:28px;margin-bottom:26px;cursor:pointer}
+.hc-act{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hc-act .btn{height:50px;padding:0 10px;font-size:14.5px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.hc-act .btn[disabled]{opacity:.45;pointer-events:none}
+.hc-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#000}
+.btn-wline{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn-wline:hover{background:#fff;color:var(--red);border-color:#fff}
+.hc-msg{margin-top:14px;font-size:14px;font-weight:700;background:rgba(20,20,20,.28);border-radius:12px;padding:12px 14px;line-height:1.6}
+.hc-msg[hidden]{display:none}
+.hc-note{font-size:13px;color:rgba(255,255,255,.82);margin-top:18px;line-height:1.7}
+.hero-new{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14.5px;font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:3px;align-self:flex-start}
+.hero-new .new{background:var(--red);color:#fff;border-radius:999px;padding:2px 8px;font-size:10.5px;letter-spacing:.08em}
+
 /* qa */
 .qa{background:var(--soft)}
 .qa-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
@@ -271,6 +321,8 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
   .sig-g{grid-template-columns:repeat(2,1fr)}
   .pf-g{grid-template-columns:repeat(3,1fr)}
   .ev-img{position:relative;top:0;aspect-ratio:4/3.6}
+  .hc-g{grid-template-columns:1fr;gap:34px}
+  .hc-stage{max-width:480px;width:100%;margin:0 auto}
   .stats-g{grid-template-columns:repeat(2,1fr)}
   .stat{padding:30px 20px}
   .stat:nth-child(odd){border-left:0;padding-left:0}
@@ -316,6 +368,10 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
   .bar{grid-template-columns:1fr 44px;gap:6px 10px}
   .bar span{grid-column:1/-1}
   .rv-g{grid-template-columns:1fr}
+  .hc-sw{grid-template-columns:repeat(4,1fr)}
+  .sw i{width:50px;height:50px}
+  .hc-act .btn{font-size:13.5px}
+  .hc-cta{grid-template-columns:1fr}
   .rc{padding:26px 22px}
   .vs-row{grid-template-columns:70px 1fr}
   .mbar{display:flex}
@@ -346,6 +402,7 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
       <a href="#about">소개</a>
       <a href="#signature">시그니처</a>
       <a href="#colorbook">컬러북</a>
+      <a href="#haircheck">헤어 체크</a>
       <a href="#event">이벤트</a>
       <a href="#review">후기</a>
       <a href="#visit">오시는 길</a>
@@ -368,6 +425,7 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
         <a class="btn btn-line" href="https://open.kakao.com/o/sUurxZUi" target="_blank" rel="noopener">카톡 문의</a>
         <a class="btn btn-line" href="https://ig.me/m/happynian_chaeng" target="_blank" rel="noopener">인스타 DM</a>
       </div>
+      <a class="hero-new rv d3" href="#haircheck"><span class="new">NEW</span>내 사진에 컬러 입혀보기, Hair check <span class="arrow">→</span></a>
       <div class="hero-meta rv d4">
         <span><b>위치</b>강남역 11번 · 신논현역 6번 도보 7분</span>
         <span><b>인스타그램</b>@happynian_chaeng</span>
@@ -470,6 +528,50 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
     <div class="pf-g" id="pf"></div>
     <p class="pf-note">채원 디자이너가 직접 시술한 스타일입니다. 사진을 누르면 크게 볼 수 있어요.</p>
   </div>
+</section>
+
+<section class="hc" id="haircheck">
+  <div class="wrap">
+    <p class="eyebrow rv">Hair Check <span class="new">NEW</span></p>
+    <h2 class="h2 rv d1">염색하기 전에,<br>내 머리에 <em>먼저</em> 입혀보세요.</h2>
+    <p class="lead rv d2">사진 한 장이면 채원쌈 컬러북의 색을 내 머리에 바로 입혀볼 수 있어요. 사진은 내 기기 안에서만 처리되고 어디에도 전송되거나 저장되지 않아요.</p>
+    <div class="hc-g">
+      <div class="hc-stage rv">
+        <div class="hc-view" id="hcView">
+          <canvas id="hcCanvas" aria-label="헤어 체크 미리보기"></canvas>
+          <div class="hc-empty">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></span>
+            <b>사진을 올려주세요</b>
+            <p>정면에서, 밝은 곳에서,<br>머리 전체가 보이게 찍은 사진이 좋아요.</p>
+            <div class="bs">
+              <button class="btn btn-red" id="hcPick" type="button">내 사진 올리기</button>
+              <button class="btn btn-line" id="hcDemo" type="button">예시 사진으로 보기</button>
+            </div>
+          </div>
+          <span class="hc-tag" id="hcTag"></span>
+          <div class="hc-busy" id="hcBusy" hidden><span class="sp"></span><span id="hcBusyT"></span></div>
+        </div>
+      </div>
+      <div class="hc-panel rv d1">
+        <div class="hc-lab"><span>01 · 컬러 고르기</span></div>
+        <div class="hc-sw" id="hcSw"></div>
+        <div class="hc-lab"><span>02 · 발색 조절</span><output id="hcSv">90%</output></div>
+        <input type="range" id="hcS" min="30" max="100" value="90" aria-label="발색 강도">
+        <div class="hc-act">
+          <button class="btn btn-white" id="hcCmp" type="button" disabled title="누르고 있는 동안 원본이 보여요">꾹 눌러 원본</button>
+          <button class="btn btn-white" id="hcRe" type="button">사진 바꾸기</button>
+          <button class="btn btn-white" id="hcSave" type="button" disabled>저장하기</button>
+        </div>
+        <div class="hc-cta">
+          <a class="btn btn-ink" href="https://ig.me/m/happynian_chaeng" target="_blank" rel="noopener">이 컬러로 DM 상담 <span class="arrow">→</span></a>
+          <a class="btn btn-wline" href="https://naver.me/Ffshbe7k" target="_blank" rel="noopener">네이버 예약</a>
+        </div>
+        <div class="hc-msg" id="hcMsg" hidden></div>
+        <p class="hc-note">미리보기는 참고용이에요. 실제 발색은 현재 모발 색과 손상도에 따라 달라져요. 저장한 사진을 DM으로 보내주시면 가능한지 솔직하게 봐드릴게요.</p>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="hcFile" accept="image/*" hidden>
 </section>
 
 <section class="qa" id="qa">
@@ -636,6 +738,7 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
       <h3 id="lbt"></h3>
       <div class="tg" id="lbg"></div>
       <p id="lbd"></p>
+      <button class="btn btn-ink" id="lbh" type="button">내 머리에 입혀보기 <span class="arrow">→</span></button>
       <a class="btn btn-red" href="https://naver.me/Ffshbe7k" target="_blank" rel="noopener">이 스타일로 예약하기 <span class="arrow">→</span></a>
       <a class="btn btn-line" id="lbn" href="#" target="_blank" rel="noopener">네이버에서 보기</a>
     </div>
@@ -646,20 +749,20 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
 (function(){
   var N='https://m.place.naver.com/hairshop/popup/1516255893/stylist/7382642/';
   var S=[
-    {i:'04',n:'시그니처 플럼레드',t:'레드와인 · 레드바이올렛 · 레이어드컷',c:'red',h:1,id:'101397975',d:'보랏빛이 도는 플럼레드. 연말에 기분 내고 싶은 날 채원쌤의 픽이에요.'},
-    {i:'05',n:'플럼체리레드',t:'레드바이올렛 · 레드와인',c:'red',h:1,id:'101495810',d:'실내에선 차분한 플럼, 빛 받으면 체리빛. 탈색 없이 진하게 커버되고 웜톤 쿨톤 모두 잘 어울려요.'},
-    {i:'07',n:'블랙커런트',t:'레드바이올렛',c:'red',h:1,id:'101403890',d:'어둡고도 확실한 컬러감. 조명과 햇빛에서만 은은하게 비치는 보랏빛이에요. 탈색 없이 가능해요.'},
-    {i:'06',n:'레드오렌지',t:'레드오렌지 · 레이어드컷',c:'red',h:1,id:'101403889',d:'레드브라운보다 깊고, 와인보다 맑은 컬러. 탈색 없이도 맑고 깊은 발색이 가능해요.'},
-    {i:'03',n:'베이지블론드',t:'블랙빼기 · 레이어드컷',c:'beige',h:1,id:'101583051',d:'블랙빼기로 베이스를 깔끔하게 정리한 뒤 올린 부드러운 금빛 블론드.'},
-    {i:'08',n:'로즈베이지',t:'애쉬핑크 · 레이어드컷',c:'beige',h:1,id:'101398026',d:'너무 쨍하지 않아 데일리로도 예쁜 핑크 베이지.'},
-    {i:'09',n:'애쉬베이지',t:'코토리베이지 · 레이어드컷',c:'beige',h:1,id:'101495811',d:'밝아도 차분한 분위기. 빛 받으면 더 투명해지는 컬러감이에요.'},
-    {i:'10',n:'코토리베이지',t:'애쉬베이지 · 애쉬브라운',c:'beige',h:0,id:'101495812',d:'붉은기를 잡고 맑게 올린 코토리베이지.'},
-    {i:'11',n:'샌드브라운',t:'애쉬브라운 · 레이어드컷',c:'brown',h:1,id:'101495813',d:'붉은기 없이 투명하게 빠진 샌드브라운. 탈색 없이도 가능해서 직장인 컬러로 추천해요.'},
-    {i:'12',n:'애쉬브라운',t:'애쉬브라운 · 레이어드컷',c:'brown',h:1,id:'101495814',d:'브라운에 애쉬 한 방울. 빛 받을 때만 살짝 애쉬가 돌아서 회사에서도 괜찮아요.'},
-    {i:'14',n:'딥실버브라운',t:'애쉬브라운 · 레이어드컷',c:'brown',h:1,id:'101495815',d:'블랙 염료 없이 어둡게. 빠질 때도 예쁘고 다음 컬러 체인지도 부담 없어요.'},
-    {i:'13',n:'실버브라운',t:'애쉬브라운',c:'brown',h:0,id:'101415450',d:'빛 받을 때 은빛이 살짝 도는 브라운.'},
-    {i:'17',n:'매트브라운',t:'매트브라운 · 레이어드컷',c:'brown',h:1,id:'101397974',d:'붉은기를 눌러 차분하게 정리한 매트브라운.'},
-    {i:'15',n:'딥실버브라운',t:'애쉬브라운',c:'brown',h:0,id:'101415451',d:'톤다운하고 싶을 때, 은빛이 은은하게 도는 딥실버브라운.'},
+    {i:'04',n:'시그니처 플럼레드',t:'레드와인 · 레드바이올렛 · 레이어드컷',c:'red',h:1,hc:'plum',id:'101397975',d:'보랏빛이 도는 플럼레드. 연말에 기분 내고 싶은 날 채원쌤의 픽이에요.'},
+    {i:'05',n:'플럼체리레드',t:'레드바이올렛 · 레드와인',c:'red',h:1,hc:'cherry',id:'101495810',d:'실내에선 차분한 플럼, 빛 받으면 체리빛. 탈색 없이 진하게 커버되고 웜톤 쿨톤 모두 잘 어울려요.'},
+    {i:'07',n:'블랙커런트',t:'레드바이올렛',c:'red',h:1,hc:'currant',id:'101403890',d:'어둡고도 확실한 컬러감. 조명과 햇빛에서만 은은하게 비치는 보랏빛이에요. 탈색 없이 가능해요.'},
+    {i:'06',n:'레드오렌지',t:'레드오렌지 · 레이어드컷',c:'red',h:1,hc:'orange',id:'101403889',d:'레드브라운보다 깊고, 와인보다 맑은 컬러. 탈색 없이도 맑고 깊은 발색이 가능해요.'},
+    {i:'03',n:'베이지블론드',t:'블랙빼기 · 레이어드컷',c:'beige',h:1,hc:'blonde',id:'101583051',d:'블랙빼기로 베이스를 깔끔하게 정리한 뒤 올린 부드러운 금빛 블론드.'},
+    {i:'08',n:'로즈베이지',t:'애쉬핑크 · 레이어드컷',c:'beige',h:1,hc:'rose',id:'101398026',d:'너무 쨍하지 않아 데일리로도 예쁜 핑크 베이지.'},
+    {i:'09',n:'애쉬베이지',t:'코토리베이지 · 레이어드컷',c:'beige',h:1,hc:'ashbeige',id:'101495811',d:'밝아도 차분한 분위기. 빛 받으면 더 투명해지는 컬러감이에요.'},
+    {i:'10',n:'코토리베이지',t:'애쉬베이지 · 애쉬브라운',c:'beige',h:0,hc:'ashbeige',id:'101495812',d:'붉은기를 잡고 맑게 올린 코토리베이지.'},
+    {i:'11',n:'샌드브라운',t:'애쉬브라운 · 레이어드컷',c:'brown',h:1,hc:'sand',id:'101495813',d:'붉은기 없이 투명하게 빠진 샌드브라운. 탈색 없이도 가능해서 직장인 컬러로 추천해요.'},
+    {i:'12',n:'애쉬브라운',t:'애쉬브라운 · 레이어드컷',c:'brown',h:1,hc:'ashbrown',id:'101495814',d:'브라운에 애쉬 한 방울. 빛 받을 때만 살짝 애쉬가 돌아서 회사에서도 괜찮아요.'},
+    {i:'14',n:'딥실버브라운',t:'애쉬브라운 · 레이어드컷',c:'brown',h:1,hc:'deepsilver',id:'101495815',d:'블랙 염료 없이 어둡게. 빠질 때도 예쁘고 다음 컬러 체인지도 부담 없어요.'},
+    {i:'13',n:'실버브라운',t:'애쉬브라운',c:'brown',h:0,hc:'silver',id:'101415450',d:'빛 받을 때 은빛이 살짝 도는 브라운.'},
+    {i:'17',n:'매트브라운',t:'매트브라운 · 레이어드컷',c:'brown',h:1,hc:'matte',id:'101397974',d:'붉은기를 눌러 차분하게 정리한 매트브라운.'},
+    {i:'15',n:'딥실버브라운',t:'애쉬브라운',c:'brown',h:0,hc:'deepsilver',id:'101415451',d:'톤다운하고 싶을 때, 은빛이 은은하게 도는 딥실버브라운.'},
     {i:'01',n:'하이레이어드컷',t:'다크브라운 · 여성 롱',c:'cut',h:0,id:'101397976',d:'얼굴선을 따라 가볍게 떨어지는 하이레이어드. 손질이 쉬운 커트예요.'},
     {i:'02',n:'물광매직',t:'슬릭펌 · 레이어드컷',c:'cut',h:1,id:'101403888',d:'곱슬과 부스스함은 잡고, 자연스러운 볼륨과 매끄러운 머릿결까지.'},
     {i:'16',n:'뮤트브라운 숏',t:'애쉬브라운 · 여성 숏',c:'cut',h:0,id:'101397973',d:'차분한 뮤트브라운으로 완성한 숏 스타일.'}
@@ -681,12 +784,143 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
   function open(k){var s=S[k];lbi.src='img/style'+s.i+'_l.jpg';lbi.alt=s.n;
     document.getElementById('lbt').textContent=s.n;document.getElementById('lbg').textContent=s.t;
     document.getElementById('lbd').textContent=s.d;document.getElementById('lbn').href=N+s.id;
+    var hb=document.getElementById('lbh');hb.style.display=s.hc?'':'none';hb.dataset.hc=s.hc||'';
     lb.classList.add('on');document.body.style.overflow='hidden'}
   function close(){lb.classList.remove('on');document.body.style.overflow='';lbi.removeAttribute('src')}
   pf.addEventListener('click',function(e){var p=e.target.closest('.pc');if(p)open(+p.dataset.k)});
   document.getElementById('lbx').addEventListener('click',close);
+  document.getElementById('lbh').addEventListener('click',function(){var k=this.dataset.hc;close();
+    if(window.hairCheck)window.hairCheck.pick(k);document.getElementById('haircheck').scrollIntoView({behavior:'smooth'})});
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+  /* ---------- Hair check ---------- */
+  (function(){
+    var COLORS=[
+      {k:'plum',n:'플럼레드',c:'#6e1a30'},{k:'cherry',n:'체리레드',c:'#8a2036'},{k:'currant',n:'블랙커런트',c:'#35172e'},
+      {k:'orange',n:'레드오렌지',c:'#8c2c1c'},{k:'rose',n:'로즈베이지',c:'#cc8c90'},{k:'blonde',n:'베이지블론드',c:'#d8c08e'},
+      {k:'ashbeige',n:'애쉬베이지',c:'#b5a28d'},{k:'sand',n:'샌드브라운',c:'#7f6a5b'},{k:'ashbrown',n:'애쉬브라운',c:'#56463f'},
+      {k:'silver',n:'실버브라운',c:'#4c4548'},{k:'deepsilver',n:'딥실버브라운',c:'#34353b'},{k:'matte',n:'매트브라운',c:'#4d4136'}
+    ];
+    COLORS.forEach(function(c){var h=c.c;c.rgb=[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)];
+      c.Y=(0.299*c.rgb[0]+0.587*c.rgb[1]+0.114*c.rgb[2])/255});
+    var MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+    var MODEL='https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite';
+    var $=function(id){return document.getElementById(id)};
+    var view=$('hcView'),cv=$('hcCanvas'),ctx=cv.getContext('2d',{willReadFrequently:true});
+    var busy=$('hcBusy'),busyT=$('hcBusyT'),tag=$('hcTag'),msg=$('hcMsg'),file=$('hcFile'),sw=$('hcSw');
+    var st={W:0,H:0,orig:null,out:null,alpha:null,mY:0,sY:0,color:COLORS[0],s:.9,segP:null,ready:false,showOrig:false,job:0};
+
+    COLORS.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='sw'+(c===st.color?' on':'');b.dataset.k=c.k;
+      b.innerHTML='<i style="background:'+c.c+'"></i>'+c.n;b.addEventListener('click',function(){pick(c.k)});sw.appendChild(b)});
+
+    function pick(k){var c=COLORS.filter(function(x){return x.k===k})[0];if(!c)return;st.color=c;
+      sw.querySelectorAll('.sw').forEach(function(b){b.classList.toggle('on',b.dataset.k===k)});if(st.ready)render()}
+    function say(t){if(t){msg.textContent=t;msg.hidden=false}else msg.hidden=true}
+    function setBusy(t){if(t){busyT.innerHTML=t;busy.hidden=false}else busy.hidden=true}
+    function enable(on){$('hcCmp').disabled=!on;$('hcSave').disabled=!on}
+
+    function loadSeg(){
+      if(st.segP)return st.segP;
+      st.segP=(async function(){
+        var m=await import(MP+'/vision_bundle.mjs');
+        var fs=await m.FilesetResolver.forVisionTasks(MP+'/wasm');
+        function mk(d){return m.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:'IMAGE',outputCategoryMask:false,outputConfidenceMasks:true})}
+        try{return await mk('GPU')}catch(e){return await mk('CPU')}
+      })();
+      st.segP.catch(function(){st.segP=null});
+      return st.segP;
+    }
+    function loadImg(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=src})}
+
+    async function start(getSource){
+      var job=++st.job;say('');st.ready=false;enable(false);
+      try{
+        setBusy('사진을 불러오는 중이에요');view.classList.add('has');
+        var src=await getSource();
+        var sw0=src.naturalWidth||src.width,sh0=src.naturalHeight||src.height;
+        var sc=Math.min(1,1080/Math.max(sw0,sh0));
+        var W=Math.max(1,Math.round(sw0*sc)),H=Math.max(1,Math.round(sh0*sc));
+        cv.width=W;cv.height=H;ctx.drawImage(src,0,0,W,H);
+        view.style.aspectRatio=String(Math.min(1.25,Math.max(.6,W/H)));
+        cv.style.objectFit='cover';
+        st.W=W;st.H=H;st.orig=ctx.getImageData(0,0,W,H);st.out=ctx.createImageData(W,H);
+        tag.textContent='원본';tag.className='hc-tag b';
+        setBusy(st.segOnce?'머리카락을 찾는 중이에요':'AI가 머리카락을 찾고 있어요<br><small style="font-weight:500;opacity:.85">처음 한 번은 준비에 몇 초 걸려요</small>');
+        var seg=await loadSeg();if(job!==st.job)return;
+        await new Promise(function(r){setTimeout(r,30)});
+        var res=seg.segment(cv);
+        var hm=res.confidenceMasks[1],mw=hm.width,mh=hm.height,f=hm.getAsFloat32Array();
+        var mc=document.createElement('canvas');mc.width=mw;mc.height=mh;var mx=mc.getContext('2d');var mi=mx.createImageData(mw,mh);
+        for(var i=0;i<f.length;i++){var v=(f[i]-.08)/.56;v=v<0?0:v>1?1:v;v=v*v*(3-2*v);mi.data[i*4+3]=Math.round(v*255)}
+        mx.putImageData(mi,0,0);if(res.close)res.close();
+        var ac=document.createElement('canvas');ac.width=W;ac.height=H;var ax=ac.getContext('2d',{willReadFrequently:true});
+        ax.imageSmoothingEnabled=true;ax.imageSmoothingQuality='high';
+        if('filter' in ax)ax.filter='blur('+Math.max(1,Math.round(W/420))+'px)';
+        ax.drawImage(mc,0,0,W,H);
+        var ad=ax.getImageData(0,0,W,H).data,n=W*H,alpha=new Uint8ClampedArray(n),o=st.orig.data;
+        var sum=0,sum2=0,cnt=0,cov=0;
+        for(var j=0;j<n;j++){var a=ad[j*4+3];alpha[j]=a;cov+=a;if(a>140){var p=j*4,Y=(0.299*o[p]+0.587*o[p+1]+0.114*o[p+2])/255;sum+=Y;sum2+=Y*Y;cnt++}}
+        st.segOnce=true;
+        if(cov/255/n<.012||cnt<200){setBusy('');say('머리카락을 찾지 못했어요. 얼굴과 머리가 잘 보이는 사진으로 다시 해보세요.');return}
+        st.alpha=alpha;st.mY=sum/cnt;st.sY=Math.sqrt(Math.max(0,sum2/cnt-st.mY*st.mY));
+        st.ready=true;st.showOrig=false;enable(true);setBusy('');render();
+      }catch(e){
+        if(job!==st.job)return;setBusy('');console.error(e);
+        if(!st.orig){view.classList.remove('has')}
+        say('미리보기를 만들지 못했어요. 다른 사진이나 다른 브라우저(크롬, 사파리)로 다시 시도해 주세요.');
+      }
+    }
+
+    function render(){
+      if(!st.ready)return;
+      if(st.showOrig){ctx.putImageData(st.orig,0,0);tag.textContent='원본';tag.className='hc-tag b';return}
+      var o=st.orig.data,out=st.out.data,al=st.alpha,n=st.W*st.H,t=st.color.rgb,tY=st.color.Y,mY=st.mY;
+      var sd=Math.max(st.sY,.065),s=st.s,t0=t[0],t1=t[1],t2=t[2],hg=(1-tY)*(.2+.5*tY);
+      for(var i=0;i<n;i++){
+        var p=i*4,a=al[i],r=o[p],g=o[p+1],b=o[p+2];
+        if(a){
+          var d=((0.299*r+0.587*g+0.114*b)/255-mY)/sd;if(d<-2.6)d=-2.6;else if(d>3)d=3;
+          var cr,cg,cb;
+          if(d<=0){var k=Math.exp(d*.44);cr=t0*k;cg=t1*k;cb=t2*k}
+          else{var u=hg*(1-Math.exp(-d*.55))/(1-tY);cr=t0+(255-t0)*u;cg=t1+(255-t1)*u;cb=t2+(255-t2)*u}
+          var w=a/255*s;r+=(cr-r)*w;g+=(cg-g)*w;b+=(cb-b)*w;
+        }
+        out[p]=r;out[p+1]=g;out[p+2]=b;out[p+3]=255;
+      }
+      ctx.putImageData(st.out,0,0);tag.textContent=st.color.n;tag.className='hc-tag';
+    }
+
+    function save(){
+      if(!st.ready)return;var W=st.W,H=st.H,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+      x.drawImage(cv,0,0);
+      var g=x.createLinearGradient(0,H*.84,0,H);g.addColorStop(0,'rgba(20,20,20,0)');g.addColorStop(1,'rgba(20,20,20,.72)');x.fillStyle=g;x.fillRect(0,H*.84,W,H*.16);
+      var fz=Math.max(14,Math.round(W*.034));x.fillStyle='#fff';x.textBaseline='alphabetic';
+      x.font='800 '+fz+'px Pretendard Variable, Pretendard, sans-serif';x.fillText(st.color.n,W*.04,H-fz*.9);
+      x.font='600 '+Math.round(fz*.62)+'px Pretendard Variable, Pretendard, sans-serif';x.textAlign='right';
+      x.fillText('Hair check · 해피니언 강남역 미라클점 채원',W*.96,H-fz*.95);
+      c.toBlob(function(b){if(!b)return;var name='haircheck-'+st.color.k+'.jpg';
+        try{var f=new File([b],name,{type:'image/jpeg'});
+          if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}}catch(e){}
+        var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();
+        setTimeout(function(){URL.revokeObjectURL(a.href)},4000)},'image/jpeg',.92);
+    }
+
+    $('hcPick').addEventListener('click',function(){file.click()});
+    $('hcRe').addEventListener('click',function(){file.click()});
+    file.addEventListener('change',function(){var f=file.files&&file.files[0];file.value='';if(!f)return;
+      start(async function(){try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){return await loadImg(URL.createObjectURL(f))}})});
+    $('hcDemo').addEventListener('click',function(){start(function(){return loadImg('img/portrait2.jpg')})});
+    $('hcS').addEventListener('input',function(){st.s=this.value/100;$('hcSv').textContent=this.value+'%';render()});
+    $('hcSave').addEventListener('click',save);
+    function cmp(on){if(!st.ready)return;st.showOrig=on;render()}
+    [$('hcCmp'),cv].forEach(function(e){
+      e.addEventListener('pointerdown',function(ev){if(e===cv&&ev.pointerType==='touch')return;cmp(true)});
+      ['pointerup','pointerleave','pointercancel'].forEach(function(n){e.addEventListener(n,function(){cmp(false)})});
+    });
+    $('hcCmp').addEventListener('contextmenu',function(e){e.preventDefault()});
+    window.hairCheck={pick:pick,state:st,start:start};
+  })();
 
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
