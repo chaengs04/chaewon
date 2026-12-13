@@ -797,8 +797,8 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
   /* ---------- Hair check ---------- */
   (function(){
     var COLORS=[
-      {k:'plum',n:'플럼레드',c:'#6e1a30'},{k:'cherry',n:'체리레드',c:'#8a2036'},{k:'currant',n:'블랙커런트',c:'#35172e'},
-      {k:'orange',n:'레드오렌지',c:'#8c2c1c'},{k:'rose',n:'로즈베이지',c:'#cc8c90'},{k:'blonde',n:'베이지블론드',c:'#d8c08e'},
+      {k:'plum',n:'플럼레드',c:'#641a2e'},{k:'cherry',n:'체리레드',c:'#7e1d33'},{k:'currant',n:'블랙커런트',c:'#2e1628'},
+      {k:'orange',n:'레드오렌지',c:'#8c2c1c'},{k:'rose',n:'로즈베이지',c:'#cc8c90'},{k:'blonde',n:'베이지블론드',c:'#d3b381'},
       {k:'ashbeige',n:'애쉬베이지',c:'#b5a28d'},{k:'sand',n:'샌드브라운',c:'#7f6a5b'},{k:'ashbrown',n:'애쉬브라운',c:'#56463f'},
       {k:'silver',n:'실버브라운',c:'#4c4548'},{k:'deepsilver',n:'딥실버브라운',c:'#34353b'},{k:'matte',n:'매트브라운',c:'#4d4136'}
     ];
@@ -831,6 +831,12 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
       st.segP.catch(function(){st.segP=null});
       return st.segP;
     }
+    function box(src,W,H,r,dst,tmp){var x,y,s,row,lo,hi,c;
+      for(y=0;y<H;y++){row=y*W;s=0;for(x=0;x<=r&&x<W;x++)s+=src[row+x];
+        for(x=0;x<W;x++){lo=x-r;hi=x+r;c=(hi<W?hi:W-1)-(lo>0?lo:0)+1;tmp[row+x]=s/c;if(hi+1<W)s+=src[row+hi+1];if(lo>=0)s-=src[row+lo]}}
+      for(x=0;x<W;x++){s=0;for(y=0;y<=r&&y<H;y++)s+=tmp[y*W+x];
+        for(y=0;y<H;y++){lo=y-r;hi=y+r;c=(hi<H?hi:H-1)-(lo>0?lo:0)+1;dst[y*W+x]=s/c;if(hi+1<H)s+=tmp[(hi+1)*W+x];if(lo>=0)s-=tmp[lo*W+x]}}
+      return dst}
     function loadImg(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=src})}
 
     async function start(getSource){
@@ -839,7 +845,7 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
         setBusy('사진을 불러오는 중이에요');view.classList.add('has');
         var src=await getSource();
         var sw0=src.naturalWidth||src.width,sh0=src.naturalHeight||src.height;
-        var sc=Math.min(1,1080/Math.max(sw0,sh0));
+        var sc=Math.min(1,960/Math.max(sw0,sh0));
         var W=Math.max(1,Math.round(sw0*sc)),H=Math.max(1,Math.round(sh0*sc));
         cv.width=W;cv.height=H;ctx.drawImage(src,0,0,W,H);
         view.style.aspectRatio=String(Math.min(1.25,Math.max(.6,W/H)));
@@ -852,18 +858,52 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
         var res=seg.segment(cv);
         var hm=res.confidenceMasks[1],mw=hm.width,mh=hm.height,f=hm.getAsFloat32Array();
         var mc=document.createElement('canvas');mc.width=mw;mc.height=mh;var mx=mc.getContext('2d');var mi=mx.createImageData(mw,mh);
-        for(var i=0;i<f.length;i++){var v=(f[i]-.08)/.56;v=v<0?0:v>1?1:v;v=v*v*(3-2*v);mi.data[i*4+3]=Math.round(v*255)}
+        for(var i=0;i<f.length;i++){var v=f[i];v=v<0?0:v>1?1:v;mi.data[i*4+3]=Math.round(v*255)}
         mx.putImageData(mi,0,0);if(res.close)res.close();
         var ac=document.createElement('canvas');ac.width=W;ac.height=H;var ax=ac.getContext('2d',{willReadFrequently:true});
         ax.imageSmoothingEnabled=true;ax.imageSmoothingQuality='high';
-        if('filter' in ax)ax.filter='blur('+Math.max(1,Math.round(W/420))+'px)';
         ax.drawImage(mc,0,0,W,H);
-        var ad=ax.getImageData(0,0,W,H).data,n=W*H,alpha=new Uint8ClampedArray(n),o=st.orig.data;
-        var sum=0,sum2=0,cnt=0,cov=0;
-        for(var j=0;j<n;j++){var a=ad[j*4+3];alpha[j]=a;cov+=a;if(a>140){var p=j*4,Y=(0.299*o[p]+0.587*o[p+1]+0.114*o[p+2])/255;sum+=Y;sum2+=Y*Y;cnt++}}
+        var ad=ax.getImageData(0,0,W,H).data,n=W*H,o=st.orig.data,j,p;
+        var F=function(){return new Float32Array(n)},T=F();
+        var P=F(),cov=0,cnt=0;
+        for(j=0;j<n;j++){var pv=ad[j*4+3]/255;P[j]=pv;cov+=pv;if(pv>.55)cnt++}
         st.segOnce=true;
-        if(cov/255/n<.012||cnt<200){setBusy('');say('머리카락을 찾지 못했어요. 얼굴과 머리가 잘 보이는 사진으로 다시 해보세요.');return}
-        st.alpha=alpha;st.mY=sum/cnt;st.sY=Math.sqrt(Math.max(0,sum2/cnt-st.mY*st.mY));
+        if(cov/n<.012||cnt<200){setBusy('');say('머리카락을 찾지 못했어요. 얼굴과 머리가 잘 보이는 사진으로 다시 해보세요.');return}
+        /* 1) 경계 정밀화: 머리와 주변이 가장 잘 구분되는 채널을 골라 그 결을 따라 마스크를 다듬는다 */
+        var M=Math.max(W,H),rg=Math.max(6,Math.round(M/64)),near=box(P,W,H,rg*2,F(),T);
+        var sh=[0,0,0,0],sh2=[0,0,0,0],sn=[0,0,0,0],sn2=[0,0,0,0],nh=0,nn=0,c4=[0,0,0,0],q;
+        for(j=0;j<n;j+=3){pv=P[j];var grp=pv>.7?1:(pv<.2&&near[j]>.04?2:0);if(!grp)continue;p=j*4;
+          c4[0]=o[p]/255;c4[1]=o[p+1]/255;c4[2]=o[p+2]/255;c4[3]=.299*c4[0]+.587*c4[1]+.114*c4[2];
+          if(grp===1){nh++;for(q=0;q<4;q++){sh[q]+=c4[q];sh2[q]+=c4[q]*c4[q]}}else{nn++;for(q=0;q<4;q++){sn[q]+=c4[q];sn2[q]+=c4[q]*c4[q]}}}
+        var gch=3,gbest=-1;
+        if(nh>50&&nn>50)for(q=0;q<4;q++){var a1=sh[q]/nh,a2=sn[q]/nn,d1=Math.sqrt(Math.max(0,sh2[q]/nh-a1*a1)),d2=Math.sqrt(Math.max(0,sn2[q]/nn-a2*a2)),sc2=Math.abs(a1-a2)/(d1+d2+.02);if(sc2>gbest){gbest=sc2;gch=q}}
+        var I=F(),Yl=F();
+        for(j=0;j<n;j++){p=j*4;var yy=(.299*o[p]+.587*o[p+1]+.114*o[p+2])/255;Yl[j]=yy;I[j]=gch===3?yy:o[p+gch]/255}
+        var mI=F(),mP=F(),X=F(),ga=F(),gb=F();
+        var gf=function(Pin,r,eps,lo,hi,dst){var k,va,qv;
+          box(I,W,H,r,mI,T);box(Pin,W,H,r,mP,T);
+          for(k=0;k<n;k++)X[k]=I[k]*Pin[k];box(X,W,H,r,ga,T);
+          for(k=0;k<n;k++)X[k]=I[k]*I[k];box(X,W,H,r,gb,T);
+          for(k=0;k<n;k++){va=(ga[k]-mI[k]*mP[k])/(gb[k]-mI[k]*mI[k]+eps);gb[k]=mP[k]-va*mI[k];ga[k]=va}
+          box(ga,W,H,r,mI,T);box(gb,W,H,r,mP,T);
+          for(k=0;k<n;k++){qv=(mI[k]*I[k]+mP[k]-lo)/(hi-lo);qv=qv<0?0:qv>1?1:qv;dst[k]=qv*qv*(3-2*qv)}
+          return dst};
+        var A1=gf(P,rg,.0006,.14,.86,F());
+        var A=gf(A1,Math.max(3,Math.round(rg/3)),.00015,.2,.9,F()),alpha=new Uint8ClampedArray(n);
+        for(j=0;j<n;j++){if(near[j]<.02)A[j]=0;alpha[j]=A[j]*255}
+        /* 2) 빛과 그림자 분리: 큰 음영(B)과 머릿결 디테일(D)을 나눠 보관한다 */
+        var rb=Math.max(4,Math.round(M/90)),num=ga,den,q;
+        for(j=0;j<n;j++)num[j]=Yl[j]*A[j];
+        var BN=box(num,W,H,rb,gb,T);den=box(A,W,H,rb,P,T);
+        var Bv=A1,D=mI,LX=mP,sum=0,sw2=0;
+        for(j=0;j<n;j++){var bb=den[j]>.03?BN[j]/den[j]:Yl[j];Bv[j]=bb;D[j]=Yl[j]-bb;if(A[j]>.6){sum+=bb;sw2++}}
+        if(sw2<100){setBusy('');say('머리카락을 찾지 못했어요. 얼굴과 머리가 잘 보이는 사진으로 다시 해보세요.');return}
+        var mY=Math.max(.03,sum/sw2);
+        for(j=0;j<n;j++)if(alpha[j])LX[j]=Math.log(Math.max(Bv[j],.012)/mY);
+        /* 3) 가장자리 보정용: 주변 머리카락의 평균 색을 구해 둔다 (원래 색이 테두리에 남지 않게) */
+        var HC3=[X,I,near];
+        for(q=0;q<3;q++){for(j=0;j<n;j++)ga[j]=o[j*4+q]*A[j];box(ga,W,H,rb,gb,T);var hq=HC3[q];for(j=0;j<n;j++)hq[j]=den[j]>.03?gb[j]/den[j]:o[j*4+q]}
+        st.alpha=alpha;st.mY=mY;st.Bv=Bv;st.D=D;st.LX=LX;st.gch=gch;st.HC=HC3;
         st.ready=true;st.showOrig=false;enable(true);setBusy('');render();
       }catch(e){
         if(job!==st.job)return;setBusy('');console.error(e);
@@ -875,16 +915,25 @@ footer{background:#0c0c0c;color:rgba(255,255,255,.55);font-size:13px;padding:38p
     function render(){
       if(!st.ready)return;
       if(st.showOrig){ctx.putImageData(st.orig,0,0);tag.textContent='원본';tag.className='hc-tag b';return}
-      var o=st.orig.data,out=st.out.data,al=st.alpha,n=st.W*st.H,t=st.color.rgb,tY=st.color.Y,mY=st.mY;
-      var sd=Math.max(st.sY,.065),s=st.s,t0=t[0],t1=t[1],t2=t[2],hg=(1-tY)*(.2+.5*tY);
+      var o=st.orig.data,out=st.out.data,al=st.alpha,n=st.W*st.H,t=st.color.rgb,tY=st.color.Y,LX=st.LX,D=st.D,Bv=st.Bv;
+      var s=st.s,t0=t[0],t1=t[1],t2=t[2],hg=(1-tY)*(.22+.45*tY),tm=255/Math.max(t0,t1,t2,1),HR=st.HC[0],HG=st.HC[1],HB=st.HC[2],ws=.12+.2*tY;
+      var h0=255*.64+t0*tm*.36,h1=255*.64+t1*tm*.36,h2=255*.64+t2*tm*.36,keep=.06;
       for(var i=0;i<n;i++){
         var p=i*4,a=al[i],r=o[p],g=o[p+1],b=o[p+2];
         if(a){
-          var d=((0.299*r+0.587*g+0.114*b)/255-mY)/sd;if(d<-2.6)d=-2.6;else if(d>3)d=3;
+          var x=LX[i],Yb=x<=0?tY*Math.exp(x*.8):tY+hg*(1-Math.exp(-x*1.15));
+          var af=a/255,a2=af*af,gn=Yb/(Bv[i]>.1?Bv[i]:.1);if(gn<.5)gn=.5;else if(gn>1.9)gn=1.9;
+          var Yn=Yb+D[i]*gn*a2;if(Yn<.012)Yn=.012;else if(Yn>1)Yn=1;
           var cr,cg,cb;
-          if(d<=0){var k=Math.exp(d*.44);cr=t0*k;cg=t1*k;cb=t2*k}
-          else{var u=hg*(1-Math.exp(-d*.55))/(1-tY);cr=t0+(255-t0)*u;cg=t1+(255-t1)*u;cb=t2+(255-t2)*u}
-          var w=a/255*s;r+=(cr-r)*w;g+=(cg-g)*w;b+=(cb-b)*w;
+          if(Yn<=tY){var k=Yn/tY,kw=ws*(1-k);cr=t0*k*(1+kw);cg=t1*k*(1-kw*.3);cb=t2*k*(1-kw)}
+          else{var u=(Yn-tY)/(1-tY);cr=t0+(h0-t0)*u;cg=t1+(h1-t1)*u;cb=t2+(h2-t2)*u}
+          /* 원래 사진의 색 흔적을 조금 남겨 조명 분위기를 이어간다 */
+          var Yo=(.299*r+.587*g+.114*b),sc=Yo>4?Yn*255/Yo:0;
+          var er=r*sc,eg=g*sc,eb=b*sc;if(er>255)er=255;if(eg>255)eg=255;if(eb>255)eb=255;
+          cr+=(er-cr)*keep;cg+=(eg-cg)*keep;cb+=(eb-cb)*keep;
+          /* 가장자리는 '머리카락 성분'만 새 색으로 바꾸고 배경은 그대로 둔다 */
+          var hr=HR[i]+(r-HR[i])*a2,hgc=HG[i]+(g-HG[i])*a2,hb=HB[i]+(b-HB[i])*a2,w=af*s;
+          r+=(cr-hr)*w;g+=(cg-hgc)*w;b+=(cb-hb)*w;
         }
         out[p]=r;out[p+1]=g;out[p+2]=b;out[p+3]=255;
       }
